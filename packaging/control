@@ -1,0 +1,17 @@
+Package: tab-usb
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: ToonRider1983 <106429190+ToonRider1983@users.noreply.github.com>
+Homepage: https://github.com/ToonRider1983/TabUSB
+Depends: adb, bash, dbus-user-session, gir1.2-glib-2.0, gir1.2-gstreamer-1.0,
+ gir1.2-gst-plugins-base-1.0, gir1.2-gudev-1.0, gnome-shell (>= 51), gnome-shell (<< 52~),
+ gstreamer1.0-pipewire, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good,
+ gstreamer1.0-plugins-ugly, libnotify-bin, mutter-common-bin, pipewire,
+ python3 (>= 3.9), python3-gi, python3-systemd, systemd
+Recommends: gstreamer1.0-plugins-bad
+Description: Use an Android tablet as a GNOME Wayland display over USB
+ Stream a virtual monitor via PipeWire, H.264 and ADB. Includes a GNOME
+ Shell extension for the native display switcher and the Android viewer
+ APK. Enable the extension and install the APK as described in README.md.

@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+if systemctl --user is-active --quiet tab-usb.service; then
+    systemctl --user stop tab-usb.service
+    notify-send -a "Tab USB" -i video-display "Tab USB" "Display stopped • ปิดจอเสริมแล้ว"
+else
+    systemctl --user start tab-usb.service
+fi

@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.toonprgmr.tabusb" android:versionCode="2" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35" />
+  <application android:label="Tab USB" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+    <activity android:name=".Viewer" android:exported="true" android:excludeFromRecents="true" android:screenOrientation="sensorLandscape"
+      android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize" />
+  </application>
+</manifest>

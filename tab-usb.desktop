@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Tab USB
+Comment=Start or stop an Android tablet display over USB
+Comment[th]=เปิดหรือปิดจอเสริมบนแท็บเล็ต Android ผ่านสาย USB
+Keywords=Android;Tablet;Display;Monitor;Galaxy;จอเสริม;จอที่สอง;
+Icon=video-display
+Exec=/usr/bin/tab-usb
+Terminal=false
+StartupNotify=false
+Categories=Utility;

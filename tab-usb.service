@@ -1,0 +1,14 @@
+[Unit]
+Description=Android tablet display over USB
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=notify
+TimeoutStartSec=35s
+RuntimeDirectory=tab-usb
+RuntimeDirectoryMode=0700
+WorkingDirectory=/usr/lib/tab-usb
+ExecStart=/usr/bin/python3 -u /usr/lib/tab-usb/tabusb.py
+TimeoutStopSec=7s
+UMask=0077

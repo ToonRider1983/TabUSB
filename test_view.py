@@ -1,0 +1,28 @@
+import gi,sys
+gi.require_version('Gtk','4.0')
+from gi.repository import Gtk,Gdk,GLib
+app=Gtk.Application(application_id="local.tabusb.DisplayTest")
+def open_test(app):
+    monitors=Gdk.Display.get_default().get_monitors()
+    screen=next(s for s in monitors if s.get_connector().startswith("Meta-"))
+    print(screen.get_connector(),screen.get_geometry(),flush=True)
+    window=Gtk.ApplicationWindow(application=app)
+    css=Gtk.CssProvider()
+    css.load_from_data(b"window {background: #163452; color: white;} window.success {background: #087861;} label {font: 24px Sans;}")
+    Gtk.StyleContext.add_provider_for_display(window.get_display(),css,800)
+    label=Gtk.Label()
+    label.set_markup('<span size="38000" weight="bold">Tab USB</span>\n\nUbuntu  +  Galaxy Tab S6 Lite\n\nทดสอบจอเสริมผ่าน USB')
+    label.set_justify(Gtk.Justification.CENTER)
+    def press(g,n,x,y):
+        print('tap',x,y,'size',window.get_width(),window.get_height(),flush=True)
+        window.add_css_class('success')
+        label.set_markup('<span size="38000" weight="bold">เชื่อมต่อสำเร็จ</span>\n\nลากหน้าต่างผ่านขอบขวาของจอหลักมาที่นี่ได้เลย')
+    gesture=Gtk.GestureClick.new()
+    gesture.connect("pressed",press)
+    window.add_controller(gesture)
+    window.set_child(label)
+    window.fullscreen_on_monitor(screen)
+    window.present()
+    GLib.timeout_add_seconds(13,app.quit)
+app.connect("activate",open_test)
+app.run(None)

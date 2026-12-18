@@ -1,0 +1,7 @@
+{
+  "uuid": "tab-usb-native@toonprgmr",
+  "name": "Tab USB",
+  "description": "Use GNOME's display switcher to start or safely stop Tab USB.",
+  "shell-version": ["51"],
+  "version": 3
+}
